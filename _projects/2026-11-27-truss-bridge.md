@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Lightweight Pedestrian Truss Bridge
-description: A 12 m aluminum Pratt truss footbridge for an Ithaca gorge, designed for a factor of safety of 2 at minimum weight.
+description: A 12 m aluminum truss bridge for an Ithaca gorge, designed for a factor of safety of 2 at minimum weight.
 technologies:
   - Statics
   - Truss analysis
@@ -9,7 +9,7 @@ technologies:
   - Unit-load method
 featured: true
 image: /assets/images/truss-dimensioned.jpg
-imagealt: Hand-drawn dimensioned elevation of a 12 m Pratt truss
+imagealt: Hand-drawn dimensioned elevation of a 12 m truss
 ---
 
 <script>
@@ -19,7 +19,7 @@ imagealt: Hand-drawn dimensioned elevation of a 12 m Pratt truss
 
 ## Executive summary
 
-I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two **6-panel Pratt trusses, each 2.5 m tall**, made from **6061-T6 aluminum round tubes**. Both trusses together weigh **49.5 kg**. The lowest member factor of safety is **2.27** (top chord, buckling), and the midspan deflection is **16.3 mm**, under the 25 mm limit.
+I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two 6-panel trusses, each 2.5 m tall, made from 6061-T6 aluminum round tubes. Both trusses together weigh 49.5 kg. The lowest member factor of safety is 2.27 (top chord, buckling), and the midspan deflection is 16.3 mm, under the 25 mm limit.
 
 | Requirement | Specification | Final design |
 |---|---|---|
@@ -35,7 +35,7 @@ I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final desi
 
 ## Initial sketches and proposed geometry
 
-I considered three common layouts: Pratt, Howe and Warren. Each used 6 panels of 2 m, so the deck is supported every 2 m. All three are rigid and statically determinate:
+I considered three common layouts often seen in textbook/practice problems: Pratt, Howe and Warren. Each used 6 panels of 2 m, so the deck is supported every 2 m. All three are rigid and statically determinate:
 
 $$m + r = 2j \quad\Rightarrow\quad 21 + 3 = 2(12) = 24\ \checkmark$$
 
@@ -104,7 +104,7 @@ $$FS = \frac{\sigma_y}{N/A} \ge 2$$
 
 $$P_{cr} = \frac{\pi^2 E I}{L^2}, \qquad FS = \frac{P_{cr}}{|N|} \ge 2$$
 
-The governing member is the top chord U2U3:
+The governing member is the top chord:
 
 $$P_{cr} = \frac{\pi^2(69\times10^9)(119.8\times10^{-9})}{2.0^2} = 20.4\ \text{kN}, \qquad FS = \frac{20.4}{9.00} = 2.27\ \checkmark$$
 
