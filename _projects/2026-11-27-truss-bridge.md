@@ -12,11 +12,6 @@ image: /assets/images/truss-hero.jpg
 imagealt: Hand-drawn dimensioned elevation of a 12 m Pratt truss
 ---
 
-<script>
-  window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
-
 ## Executive summary
 
 I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two **6-panel Pratt trusses, each 2.5 m tall**, made from **6061-T6 aluminum round tubes**. Both trusses together weigh **49.5 kg**. The lowest member factor of safety is **2.27** (top chord, buckling), and the midspan deflection is **16.3 mm**, under the 25 mm limit.
@@ -35,25 +30,17 @@ I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final desi
 
 ## Initial sketches and proposed geometry
 
-I considered three common layouts: Pratt, Howe and Warren. Each used 6 panels of 2 m, so the deck is supported every 2 m. All three are rigid and statically determinate:
-
-$$m + r = 2j \quad\Rightarrow\quad 21 + 3 = 2(12) = 24\ \checkmark$$
+I considered three common layouts: Pratt, Howe and Warren. Each used 6 panels of 2 m, so the deck is supported every 2 m. All three have 21 members and 12 joints, so with 3 support reactions each one is rigid and statically determinate.
 
 ## Loads
 
 ![Load path]({{ site.baseurl }}/assets/images/truss-loads.jpg)
 
-The 30 kN load is shared equally by the two trusses. Each bottom joint carries the load on its 2 m tributary length:
-
-$$P_{\text{truss}} = 15\ \text{kN}, \qquad w = \frac{15}{12} = 1.25\ \text{kN/m}$$
-
-$$F_{\text{interior}} = 1.25(2) = 2.50\ \text{kN}, \qquad F_{\text{end}} = 1.25(1) = 1.25\ \text{kN}$$
+The 30 kN load is shared equally by the two trusses. Each truss carries 15 kN as a uniform load along its 12 m length. I split that load into point loads at the bottom joints, with each joint carrying the deck length halfway to its neighbors (2.50 kN at interior joints, 1.25 kN at the end joints).
 
 ## Dimensioned drawing
 
 ![Dimensioned drawing]({{ site.baseurl }}/assets/images/truss-dimensioned.jpg)
-
-$$\theta = \arctan\frac{2.5}{2.0} = 51.3^\circ, \qquad L_{\text{diagonal}} = \sqrt{2^2 + 2.5^2} = 3.20\ \text{m}$$
 
 Joints are labelled A–G along the bottom chord (A is the pin, G is the roller) and H–L along the top chord. Members are numbered 1–21: 1–6 bottom chord, 7–10 top chord, 11 and 21 end posts, 12, 14, 16, 18 and 20 verticals, and 13, 15, 17 and 19 diagonals.
 
@@ -61,17 +48,13 @@ Joints are labelled A–G along the bottom chord (A is the pin, G is the roller)
 
 ![Free-body diagram]({{ site.baseurl }}/assets/images/truss-fbd.jpg)
 
-$$\sum M_A = 0:\ B_y(12) - 2.5(2+4+6+8+10) - 1.25(12) = 0 \ \Rightarrow\ B_y = 7.5\ \text{kN}$$
-
-$$\sum F_y = 0:\ A_y = 7.5\ \text{kN}, \qquad \sum F_x = 0:\ A_x = 0$$
+Taking moments about the pin at A gives the roller reaction at G, and vertical equilibrium then gives the pin reaction. Because the loads are symmetric, each support carries half of the 15 kN, or 7.5 kN.
 
 ## Member-force analysis
 
 ![Method of joints]({{ site.baseurl }}/assets/images/truss-joints.jpg)
 
-I used the method of joints, starting at joint A and working toward midspan. Every unknown force was assumed to be in tension, so a negative result means compression. I then checked the midspan chord with the method of sections:
-
-$$\sum M_{D}:\ F_{8}(2.5) + 7.5(6) - 1.25(6) - 2.5(4) - 2.5(2) = 0 \ \Rightarrow\ F_{8} = -9.00\ \text{kN (C)}$$
+I used the method of joints, starting at joint A and working toward midspan. Every unknown force was assumed to be in tension, so a negative result means compression. I then checked the midspan top-chord force with the method of sections, taking moments about joint D so that members 3 and 15 drop out of the equation.
 
 ![Member forces]({{ site.baseurl }}/assets/images/truss-forces.jpg)
 
@@ -92,23 +75,15 @@ $$\sum M_{D}:\ F_{8}(2.5) + 7.5(6) - 1.25(6) - 2.5(4) - 2.5(2) = 0 \ \Rightarrow
 
 ![Tube sections]({{ site.baseurl }}/assets/images/truss-sections.jpg)
 
-**Material.** I chose 6061-T6 aluminum ($E = 69$ GPa, $\sigma_y = 276$ MPa, $\rho = 2700$ kg/m³). It has about the same yield strength as A36 steel at about one-third of the density.
+**Material.** I chose 6061-T6 aluminum. It has about the same yield strength as A36 steel at about one-third of the density.
 
 **Cross-section.** I used round hollow tubes. A tube places material far from its center, which gives a high moment of inertia for its weight, so it resists buckling well in every direction.
 
-$$A = \frac{\pi}{4}(D_o^2 - D_i^2), \qquad I = \frac{\pi}{64}(D_o^4 - D_i^4)$$
+**Tension members** are checked against yield: the stress in the member must be no more than half the yield strength. Tension members can't buckle, so this is the only check they need.
 
-**Tension members** are checked against yield:
+**Compression members** are checked against Euler buckling, treating each member as a pin-ended column. The critical buckling load must be at least twice the member force. Buckling capacity falls with the square of the length, so long compression members need much stiffer tubes than short ones.
 
-$$FS = \frac{\sigma_y}{N/A} \ge 2$$
-
-**Compression members** are checked against Euler buckling, with $K = 1$ for pinned ends:
-
-$$P_{cr} = \frac{\pi^2 E I}{L^2}, \qquad FS = \frac{P_{cr}}{|N|} \ge 2$$
-
-The governing members are top-chord members 8 and 9 (IJ and JK):
-
-$$P_{cr} = \frac{\pi^2(69\times10^9)(119.8\times10^{-9})}{2.0^2} = 20.4\ \text{kN}, \qquad FS = \frac{20.4}{9.00} = 2.27\ \checkmark$$
+The governing members are top-chord members 8 and 9 (IJ and JK), which carry the largest compression and reach FS = 2.27 against buckling.
 
 | Group | Members | Tube (mm) | A (mm²) | Max force (kN) | Lowest FS | Governs |
 |---|---|---|---|---|---|---|
@@ -122,9 +97,7 @@ $$P_{cr} = \frac{\pi^2(69\times10^9)(119.8\times10^{-9})}{2.0^2} = 20.4\ \text{k
 
 ![Unit load]({{ site.baseurl }}/assets/images/truss-unit-load.jpg)
 
-I applied a virtual 1 kN load at midspan joint D and found the virtual member forces $n$ by the method of joints. By virtual work:
-
-$$1 \cdot \delta_{D} = \sum_{k=1}^{21} \frac{N_k\, n_k\, L_k}{A_k\, E}$$
+To find the midspan deflection, I removed the real loads, applied a virtual 1 kN load at joint D, and found the virtual member forces n by the method of joints. By the principle of virtual work, the deflection is the sum over all 21 members of each member's real force times its virtual force times its length, divided by its axial stiffness EA.
 
 | Members | N (kN) | n | L (m) | EA (kN) | Each term (mm) |
 |---|---|---|---|---|---|
@@ -138,17 +111,13 @@ $$1 \cdot \delta_{D} = \sum_{k=1}^{21} \frac{N_k\, n_k\, L_k}{A_k\, E}$$
 | 14, 18 | −1.25 | −0.500 | 2.50 | 11,868 | 0.132 |
 | 12, 20, 16 | +2.50, 0 | 0 | 2.50 | 11,868 | 0 |
 
-$$\delta_{D} = 16.3\ \text{mm} \le 25\ \text{mm}\ \checkmark$$
-
 ![Deflection table and deflected shape]({{ site.baseurl }}/assets/images/truss-deflection.jpg)
 
-The bottom chord contributes the most deflection (6.9 mm) because its tubes have the smallest area.
+The total midspan deflection is 16.3 mm, within the 25 mm limit. The bottom chord contributes the most (6.9 mm) because its tubes have the smallest area. Members 12, 16 and 20 contribute nothing because they carry no force under the virtual load.
 
 ## Total structural mass
 
 ![Total mass]({{ site.baseurl }}/assets/images/truss-mass.jpg)
-
-$$m = 2\sum_k \rho A_k L_k$$
 
 | Group | Count | Total length (m) | Mass per truss (kg) |
 |---|---|---|---|
