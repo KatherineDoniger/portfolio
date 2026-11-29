@@ -14,7 +14,7 @@ imagealt: Hand-drawn dimensioned elevation of a 12 m Pratt truss
 
 ## Executive summary
 
-I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two **6-panel Pratt trusses, each 2.5 m tall**, made from **6061-T6 aluminum round tubes**. Both trusses together weigh **49.5 kg**. The lowest member factor of safety is **2.27** (top chord, buckling), and the midspan deflection is **16.3 mm**, under the 25 mm limit.
+I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two 6-panel Pratt trusses, each 2.5 m tall, made from 6061-T6 aluminum round tubes. Both trusses together weigh 49.5 kg. The lowest member factor of safety is 2.27 (top chord, buckling), and the midspan deflection is 16.3 mm, under the 25 mm limit.
 
 | Requirement | Specification | Final design |
 |---|---|---|
@@ -108,11 +108,6 @@ For each option I chose the lightest tube in each member group that gave FS ≥ 
 - **I chose h = 2.5 m rather than 2.0 m.** At 2.0 m the truss is about 5 kg lighter but uses 90% of the deflection limit. At 2.5 m it uses about 65%, which leaves margin for joint slip and pedestrian vibration.
 - **I chose a larger end post than the lightest option.** The lightest end post at 2.5 m is Ø76.1 mm, with an FS just over 2. I used Ø88.9 mm (FS = 3.26) for extra margin at the supports, which adds about 2 kg.
 
-## Final design and recommendations
+## Final design
 
 **Final design:** Pratt truss, 12 m span, 2.5 m tall, 6061-T6 aluminum round tubes. It weighs **49.5 kg**, has a minimum FS of **2.27** and a midspan deflection of **16.3 mm**.
-
-**Recommendations:**
-1. Check the 1.5 mm tube walls for local buckling, especially the large Ø88.9 mm end posts, and consider 2–3 mm walls to make welding easier.
-2. Add lateral bracing between the two trusses so the top chords can't buckle sideways, out of the truss plane.
-3. Design the deck, floor beams and joint connections, and check pedestrian-induced vibration before construction.
