@@ -1,15 +1,15 @@
 ---
 layout: project
 title: Lightweight Pedestrian Truss Bridge
-description: A 12 m aluminum truss bridge for an Ithaca gorge, designed for a factor of safety of 2 at minimum weight.
+description: A 12 m aluminum Pratt truss footbridge for an Ithaca gorge, designed for a factor of safety of 2 at minimum weight.
 technologies:
   - Statics
   - Truss analysis
   - Euler buckling
   - Unit-load method
 featured: true
-image: /assets/images/truss-dimensioned.jpg
-imagealt: Hand-drawn dimensioned elevation of a 12 m truss
+image: /assets/images/truss-hero.jpg
+imagealt: Hand-drawn dimensioned elevation of a 12 m Pratt truss
 ---
 
 <script>
@@ -19,7 +19,7 @@ imagealt: Hand-drawn dimensioned elevation of a 12 m truss
 
 ## Executive summary
 
-I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two 6-panel trusses, each 2.5 m tall, made from 6061-T6 aluminum round tubes. Both trusses together weigh 49.5 kg. The lowest member factor of safety is 2.27 (top chord, buckling), and the midspan deflection is 16.3 mm, under the 25 mm limit.
+I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final design uses two **6-panel Pratt trusses, each 2.5 m tall**, made from **6061-T6 aluminum round tubes**. Both trusses together weigh **49.5 kg**. The lowest member factor of safety is **2.27** (top chord, buckling), and the midspan deflection is **16.3 mm**, under the 25 mm limit.
 
 | Requirement | Specification | Final design |
 |---|---|---|
@@ -35,7 +35,7 @@ I designed a lightweight pedestrian bridge to cross a 12 m gorge. The final desi
 
 ## Initial sketches and proposed geometry
 
-I considered three common layouts often seen in textbook/practice problems: Pratt, Howe and Warren. Each used 6 panels of 2 m, so the deck is supported every 2 m. All three are rigid and statically determinate:
+I considered three common layouts: Pratt, Howe and Warren. Each used 6 panels of 2 m, so the deck is supported every 2 m. All three are rigid and statically determinate:
 
 $$m + r = 2j \quad\Rightarrow\quad 21 + 3 = 2(12) = 24\ \checkmark$$
 
@@ -55,6 +55,8 @@ $$F_{\text{interior}} = 1.25(2) = 2.50\ \text{kN}, \qquad F_{\text{end}} = 1.25(
 
 $$\theta = \arctan\frac{2.5}{2.0} = 51.3^\circ, \qquad L_{\text{diagonal}} = \sqrt{2^2 + 2.5^2} = 3.20\ \text{m}$$
 
+Joints are labelled A–G along the bottom chord (A is the pin, G is the roller) and H–L along the top chord. Members are numbered 1–21: 1–6 bottom chord, 7–10 top chord, 11 and 21 end posts, 12, 14, 16, 18 and 20 verticals, and 13, 15, 17 and 19 diagonals.
+
 ## Free-body diagram
 
 ![Free-body diagram]({{ site.baseurl }}/assets/images/truss-fbd.jpg)
@@ -67,24 +69,24 @@ $$\sum F_y = 0:\ A_y = 7.5\ \text{kN}, \qquad \sum F_x = 0:\ A_x = 0$$
 
 ![Method of joints]({{ site.baseurl }}/assets/images/truss-joints.jpg)
 
-I used the method of joints, starting at L0 and working toward midspan. Every unknown force was assumed to be in tension, so a negative result means compression. I then checked the midspan chord with the method of sections:
+I used the method of joints, starting at joint A and working toward midspan. Every unknown force was assumed to be in tension, so a negative result means compression. I then checked the midspan chord with the method of sections:
 
-$$\sum M_{L3}:\ F_{U2U3}(2.5) + 7.5(6) - 1.25(6) - 2.5(4) - 2.5(2) = 0 \ \Rightarrow\ F_{U2U3} = -9.00\ \text{kN (C)}$$
+$$\sum M_{D}:\ F_{8}(2.5) + 7.5(6) - 1.25(6) - 2.5(4) - 2.5(2) = 0 \ \Rightarrow\ F_{8} = -9.00\ \text{kN (C)}$$
 
 ![Member forces]({{ site.baseurl }}/assets/images/truss-forces.jpg)
 
 | Members | Force (kN) |
 |---|---|
-| L0L1, L1L2, L4L5, L5L6 (bottom chord) | 5.00 T |
-| L2L3, L3L4 (bottom chord) | 8.00 T |
-| U1U2, U4U5 (top chord) | 8.00 C |
-| U2U3, U3U4 (top chord) | 9.00 C |
-| L0U1, L6U5 (end posts) | 8.00 C |
-| L1U1, L5U5 (verticals) | 2.50 T |
-| L2U2, L4U4 (verticals) | 1.25 C |
-| L3U3 (vertical) | 0 |
-| L2U1, L4U5 (diagonals) | 4.80 T |
-| L3U2, L3U4 (diagonals) | 1.60 T |
+| 1, 2, 5, 6 (bottom chord) | 5.00 T |
+| 3, 4 (bottom chord) | 8.00 T |
+| 7, 10 (top chord) | 8.00 C |
+| 8, 9 (top chord) | 9.00 C |
+| 11, 21 (end posts) | 8.00 C |
+| 12, 20 (verticals) | 2.50 T |
+| 14, 18 (verticals) | 1.25 C |
+| 16 (vertical) | 0 |
+| 13, 19 (diagonals) | 4.80 T |
+| 15, 17 (diagonals) | 1.60 T |
 
 ## Material and cross-section selection
 
@@ -104,39 +106,39 @@ $$FS = \frac{\sigma_y}{N/A} \ge 2$$
 
 $$P_{cr} = \frac{\pi^2 E I}{L^2}, \qquad FS = \frac{P_{cr}}{|N|} \ge 2$$
 
-The governing member is the top chord:
+The governing members are top-chord members 8 and 9 (IJ and JK):
 
 $$P_{cr} = \frac{\pi^2(69\times10^9)(119.8\times10^{-9})}{2.0^2} = 20.4\ \text{kN}, \qquad FS = \frac{20.4}{9.00} = 2.27\ \checkmark$$
 
-| Mark | Members | Tube (mm) | A (mm²) | Max force (kN) | Lowest FS | Governs |
+| Group | Members | Tube (mm) | A (mm²) | Max force (kN) | Lowest FS | Governs |
 |---|---|---|---|---|---|---|
-| A | Top chord | Ø60.3 × 1.5 | 277 | 9.00 C | 2.27 | Buckling |
-| B | Bottom chord | Ø20 × 1.5 | 87 | 8.00 T | 3.01 | Yield |
-| C | End posts | Ø88.9 × 1.5 | 412 | 8.00 C | 3.27 | Buckling |
-| D | Verticals | Ø38 × 1.5 | 172 | 1.25 C | 2.50 | Buckling |
-| E | Diagonals | Ø20 × 1.5 | 87 | 4.80 T | 5.01 | Yield |
+| Top chord | 7–10 | Ø60.3 × 1.5 | 277 | 9.00 C | 2.27 | Buckling |
+| Bottom chord | 1–6 | Ø20 × 1.5 | 87 | 8.00 T | 3.01 | Yield |
+| End posts | 11, 21 | Ø88.9 × 1.5 | 412 | 8.00 C | 3.27 | Buckling |
+| Verticals | 12, 14, 16, 18, 20 | Ø38 × 1.5 | 172 | 1.25 C | 2.50 | Buckling |
+| Diagonals | 13, 15, 17, 19 | Ø20 × 1.5 | 87 | 4.80 T | 5.01 | Yield |
 
 ## Vertical deflection (unit-load method)
 
 ![Unit load]({{ site.baseurl }}/assets/images/truss-unit-load.jpg)
 
-I applied a virtual 1 kN load at midspan joint L3 and found the virtual member forces $n$ by the method of joints. By virtual work:
+I applied a virtual 1 kN load at midspan joint D and found the virtual member forces $n$ by the method of joints. By virtual work:
 
-$$1 \cdot \delta_{L3} = \sum_{k=1}^{21} \frac{N_k\, n_k\, L_k}{A_k\, E}$$
+$$1 \cdot \delta_{D} = \sum_{k=1}^{21} \frac{N_k\, n_k\, L_k}{A_k\, E}$$
 
 | Members | N (kN) | n | L (m) | EA (kN) | Each term (mm) |
 |---|---|---|---|---|---|
-| L2L3, L3L4 | +8.00 | +0.800 | 2.00 | 6,015 | 2.128 |
-| L0L1, L1L2, L4L5, L5L6 | +5.00 | +0.400 | 2.00 | 6,015 | 0.665 |
-| U2U3, U3U4 | −9.00 | −1.200 | 2.00 | 19,119 | 1.130 |
-| U1U2, U4U5 | −8.00 | −0.800 | 2.00 | 19,119 | 0.669 |
-| L0U1, L6U5 | −8.00 | −0.640 | 3.20 | 28,419 | 0.577 |
-| L2U1, L4U5 | +4.80 | +0.640 | 3.20 | 6,015 | 1.637 |
-| L3U2, L3U4 | +1.60 | +0.640 | 3.20 | 6,015 | 0.546 |
-| L2U2, L4U4 | −1.25 | −0.500 | 2.50 | 11,868 | 0.132 |
-| L1U1, L5U5, L3U3 | — | 0 | 2.50 | 11,868 | 0 |
+| 3, 4 | +8.00 | +0.800 | 2.00 | 6,015 | 2.128 |
+| 1, 2, 5, 6 | +5.00 | +0.400 | 2.00 | 6,015 | 0.665 |
+| 8, 9 | −9.00 | −1.200 | 2.00 | 19,119 | 1.130 |
+| 7, 10 | −8.00 | −0.800 | 2.00 | 19,119 | 0.669 |
+| 11, 21 | −8.00 | −0.640 | 3.20 | 28,419 | 0.577 |
+| 13, 19 | +4.80 | +0.640 | 3.20 | 6,015 | 1.637 |
+| 15, 17 | +1.60 | +0.640 | 3.20 | 6,015 | 0.546 |
+| 14, 18 | −1.25 | −0.500 | 2.50 | 11,868 | 0.132 |
+| 12, 20, 16 | +2.50, 0 | 0 | 2.50 | 11,868 | 0 |
 
-$$\delta_{L3} = 16.3\ \text{mm} \le 25\ \text{mm}\ \checkmark$$
+$$\delta_{D} = 16.3\ \text{mm} \le 25\ \text{mm}\ \checkmark$$
 
 ![Deflection table and deflected shape]({{ site.baseurl }}/assets/images/truss-deflection.jpg)
 
@@ -148,13 +150,13 @@ The bottom chord contributes the most deflection (6.9 mm) because its tubes have
 
 $$m = 2\sum_k \rho A_k L_k$$
 
-| Mark | Count | Total length (m) | Mass per truss (kg) |
+| Group | Count | Total length (m) | Mass per truss (kg) |
 |---|---|---|---|
-| A — top chord | 4 | 8.00 | 5.99 |
-| B — bottom chord | 6 | 12.00 | 2.82 |
-| C — end posts | 2 | 6.40 | 7.12 |
-| D — verticals | 5 | 12.50 | 5.81 |
-| E — diagonals | 4 | 12.81 | 3.01 |
+| Top chord (7–10) | 4 | 8.00 | 5.99 |
+| Bottom chord (1–6) | 6 | 12.00 | 2.82 |
+| End posts (11, 21) | 2 | 6.40 | 7.12 |
+| Verticals (12, 14, 16, 18, 20) | 5 | 12.50 | 5.81 |
+| Diagonals (13, 15, 17, 19) | 4 | 12.81 | 3.01 |
 | **One truss** | 21 | 51.71 | **24.75** |
 | **Both trusses** | | | **49.5 kg** |
 
