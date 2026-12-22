@@ -34,12 +34,12 @@ I modeled each part as its own design and then brought them into one assembly, u
 
 ## Rear wheel
 
-![Rear wheel, side view]({{ site.baseurl }}/assets/images/wheelchair-rear-wheel.webp)
+<img src="{{ site.baseurl }}/assets/images/wheelchair-rear-wheel.webp" alt="Rear wheel, side view" width="483" height="491" style="display:block; width:100%; max-width:483px; height:auto; margin:0 auto;">
 
 The rear wheel was the most detailed part. Its 12 spokes run from the 8 cm hub out to the rim. Because the spokes repeat evenly around the hub, I used a circular pattern to place them, which kept them evenly spaced and made the part quicker to edit.
 
 ## Caster wheel and frame
 
-![Caster wheel and caster frame, side view]({{ site.baseurl }}/assets/images/wheelchair-caster.webp)
+<img src="{{ site.baseurl }}/assets/images/wheelchair-caster.webp" alt="Caster wheel and caster frame, side view" width="335" height="385" style="display:block; width:100%; max-width:335px; height:auto; margin:0 auto;">
 
 Each front caster combines two drawings: the caster frame, a bracket with a vertical post that fits into the frame, and the small spoked caster wheel that sits inside it on an axle. The caster frame is symmetric, so I modeled one side and mirrored it, and the caster wheel's spokes use a circular pattern like the rear wheel's.
