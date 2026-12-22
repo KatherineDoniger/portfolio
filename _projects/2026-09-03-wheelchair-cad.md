@@ -34,7 +34,7 @@ I modeled each part as its own design and then brought them into one assembly, u
 
 ## Rear wheel
 
-<img src="{{ site.baseurl }}/assets/images/wheelchair-rear-wheel.webp" alt="Rear wheel, side view" width="483" height="491" style="display:block; width:100%; max-width:483px; height:auto; margin:0 auto;">
+<img src="{{ site.baseurl }}/assets/images/wheelchair-rear-wheel-2.jpg" alt="Rear wheel, side view" width="483" height="491" style="display:block; width:100%; max-width:483px; height:auto; margin:0 auto;">
 
 The rear wheel was the most detailed part. Its 12 spokes run from the 8 cm hub out to the rim. Because the spokes repeat evenly around the hub, I used a circular pattern to place them, which kept them evenly spaced and made the part quicker to edit.
 
