@@ -9,7 +9,7 @@ technologies:
   - AD5933 bioimpedance
   - PCB design
 featured: true
-image: /assets/images/ivie-sketch.png
+image: /assets/images/ivie-sketch.webp
 imagealt: Sketch of the IVIE sensing patch on a forearm next to an IV catheter, with electrodes, strain gauges, thermistors and an LED, wired to an Arduino enclosure
 ---
 
@@ -27,7 +27,7 @@ It is also common. About 1 in 7 peripheral IV catheters has an infiltration or e
 
 ## Our solution
 
-<img src="{{ site.baseurl }}/assets/images/ivie-sketch.png" alt="Sketch of the IVIE sensing patch on a forearm next to an IV catheter, wired to an Arduino enclosure" width="900" height="591" style="display:block; width:100%; max-width:900px; height:auto; margin:0 auto;">
+<img src="{{ site.baseurl }}/assets/images/ivie-sketch.webp" alt="Sketch of the IVIE sensing patch on a forearm next to an IV catheter, wired to an Arduino enclosure" width="900" height="591" style="display:block; width:100%; max-width:900px; height:auto; margin:0 auto;">
 
 The patch combines three sensing methods, chosen from research by a team at the Georgia Institute of Technology that linked them to infiltration in pig models:
 
